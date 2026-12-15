@@ -1,13 +1,13 @@
 ---
-layout: home
-author_profile: true
-entries_layout: list
+layout: presentacion
+title: "zs1n"
+excerpt: "Seguridad ofensiva, AppSec e investigación en seguridad de IA — writeups de Hack The Box, labs, CTF y bug bounty."
+sitemap: true
 ---
 
-<!-- ───────────────────────── PRESENTACIÓN (pantalla inicial) ─────────────────────────
-     Se muestra sólo en la portada, una vez por sesión (head/custom.html decide antes de pintar). «Blog» la cierra y deja el blog
-     en la misma URL; los demás botones van a su destino. Sin JavaScript no se muestra. -->
-<section id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titulo" hidden>
+<!-- ───────────────────────── PRESENTACIÓN — la raíz del sitio (https://zs1n.github.io/) ─────────────────────────
+     Página propia: siempre se ve al abrir el link. «Blog» lleva a /blog/; los demás botones van a su destino. -->
+<main id="intro" class="intro" aria-labelledby="intro-titulo">
   <div class="intro__fondo" aria-hidden="true"></div>
   <video class="intro__fondo-video" aria-hidden="true" muted loop playsinline preload="none"
          poster="/assets/video/grew-up-unfortunately-poster.webp">
@@ -36,7 +36,7 @@ entries_layout: list
         CTF y notas de bug bounty, escritas como notas de campo.</p>
 
       <nav class="intro__botones" aria-label="Destinos">
-        <a class="btn p" href="https://zs1n.github.io/" data-intro-entrar>
+        <a class="btn p" href="/blog/" data-intro-entrar>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
           <span>Blog</span><kbd>1</kbd></a>
         <a class="btn" href="https://github.com/zs1n" target="_blank" rel="noopener noreferrer">
@@ -76,29 +76,6 @@ entries_layout: list
   </div>
 
   <footer class="intro__pie">
-    <span><kbd>↵</kbd> abrir el blog</span><span><kbd>1</kbd>–<kbd>4</kbd> destinos</span><span><kbd>esc</kbd> saltar</span>
+    <span><kbd>↵</kbd> entrar al blog</span><span><kbd>1</kbd>–<kbd>4</kbd> destinos</span>
   </footer>
-</section>
-
-<!-- ───────────────────────── CABECERA DEL BLOG (estilo cabina) ───────────────────────── -->
-{% assign ultimo = site.posts.first %}
-<section class="cabina">
-  <div class="cabina__fila">
-    <h1 class="cabina__titulo">Notas<span aria-hidden="true">_</span></h1>
-    <p class="cabina__estado">{{ site.posts.size }} writeups · seguridad ofensiva · buenos aires</p>
-  </div>
-  <div class="sumbar" aria-label="Resumen">
-    <span class="sb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/></svg> writeups <b>{{ site.posts.size }}</b></span>
-    <a class="sb" href="/categorias/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h12"/></svg> etiquetas <b>{{ site.tags.size }}</b></a>
-    {% if ultimo %}<a class="sb hot" href="{{ ultimo.url | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> último <b>{{ ultimo.title | truncate: 34 }}</b></a>{% endif %}
-    <a class="sb" href="https://app.hackthebox.com/users/2146459?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm0 3.1 6.4 3.7v6.4L12 18.4l-6.4-3.7V8.3L12 4.6Z"/></svg> perfil <b>htb</b></a>
-  </div>
-  <div class="cabina__heroe">
-    <p class="kicker"><span class="tagc">zs1n</span> // bitácora</p>
-    <p class="cabina__lema">Writeups, laboratorios y notas de investigación. <strong>Cada máquina, con su camino completo:</strong>
-      enumeración, el primer pie, y la escalada.</p>
-    <p class="cabina__muere"><b>regla</b> demostrá las guardas, nunca las infieras.</p>
-  </div>
-</section>
-
-<script src="/assets/js/zs1n-intro.js" defer></script>
+</main>

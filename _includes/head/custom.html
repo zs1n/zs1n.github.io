@@ -12,21 +12,4 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen:wght@400;700&family=Sora:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <meta name="theme-color" content="#0a0a0a">
 
-<!-- zs1n · presentación: se decide ANTES de pintar, así no parpadea el blog. Sólo en la portada, una vez por sesión
-     (o siempre con ?intro). Sin JavaScript no hay presentación: el blog se ve directo. -->
-<script>
-  (function () {
-    try {
-      var p = location.pathname.replace(/index\.html$/, "");
-      var forzar = /[?&]intro\b/.test(location.search);
-      var vista = sessionStorage.getItem("zs1n-intro") === "vista";
-      if (p === "/" && (forzar || !vista)) {
-        var r = document.documentElement;
-        r.classList.add("intro-on");
-        // red de seguridad: si el script de la presentación no llega a abrirla, el blog se muestra igual
-        setTimeout(function () { if (!r.classList.contains("intro-abierta")) r.classList.remove("intro-on"); }, 3000);
-      }
-    } catch (e) {}
-  })();
-</script>
 <!-- end custom head snippets -->

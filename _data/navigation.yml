@@ -1,7 +1,7 @@
 # main links
 main:
   - title: "Inicio"
-    url: /
+    url: /blog/
   - title: "Categorias"
     url: /categorias/
   - title: "About"

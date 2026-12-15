@@ -1,0 +1,27 @@
+---
+layout: home
+title: "Blog"
+author_profile: true
+entries_layout: list
+---
+
+<!-- ───────────────────────── CABECERA DEL BLOG (estilo cabina) ───────────────────────── -->
+{% assign ultimo = site.posts.first %}
+<section class="cabina">
+  <div class="cabina__fila">
+    <h1 class="cabina__titulo">Notas<span aria-hidden="true">_</span></h1>
+    <p class="cabina__estado">{{ site.posts.size }} writeups · seguridad ofensiva · buenos aires</p>
+  </div>
+  <div class="sumbar" aria-label="Resumen">
+    <span class="sb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/></svg> writeups <b>{{ site.posts.size }}</b></span>
+    <a class="sb" href="/categorias/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h12"/></svg> etiquetas <b>{{ site.tags.size }}</b></a>
+    {% if ultimo %}<a class="sb hot" href="{{ ultimo.url | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> último <b>{{ ultimo.title | truncate: 34 }}</b></a>{% endif %}
+    <a class="sb" href="https://app.hackthebox.com/users/2146459?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm0 3.1 6.4 3.7v6.4L12 18.4l-6.4-3.7V8.3L12 4.6Z"/></svg> perfil <b>htb</b></a>
+  </div>
+  <div class="cabina__heroe">
+    <p class="kicker"><span class="tagc">zs1n</span> // bitácora</p>
+    <p class="cabina__lema">Writeups, laboratorios y notas de investigación. <strong>Cada máquina, con su camino completo:</strong>
+      enumeración, el primer pie, y la escalada.</p>
+    <p class="cabina__muere"><b>regla</b> demostrá las guardas, nunca las infieras.</p>
+  </div>
+</section>
