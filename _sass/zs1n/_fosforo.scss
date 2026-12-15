@@ -503,3 +503,16 @@ html { font-size: 16px; }
 @media (min-width: 1280px) {
   .layout--single .page__content .sidebar__right.sticky { margin-inline-end: calc(-300px - 1.6rem - 1px); padding-inline-start: 22px; }
 }
+
+/* selector de idioma de la presentación (ES / EN): control segmentado de la consola */
+.intro__der { display: inline-flex; align-items: center; gap: 18px; }
+.idioma { display: inline-flex; border: 1px solid var(--line2); }
+.idioma button {
+  font: 400 10.5px var(--mono); letter-spacing: .16em; color: var(--mute); background: transparent; border: 0; border-radius: 0;
+  padding: 5px 10px; cursor: pointer; transition: color .15s, background .15s;
+}
+.idioma button + button { border-left: 1px solid var(--line2); }
+.idioma button:hover { color: var(--acc); background: rgba(212, 168, 75, .06); }
+.idioma button[aria-pressed="true"] { color: var(--ink); background: var(--acc); font-weight: 700; }
+.idioma button:focus { outline: none; box-shadow: none; }
+.idioma button:focus-visible { outline: 1px solid var(--acc); outline-offset: 2px; }

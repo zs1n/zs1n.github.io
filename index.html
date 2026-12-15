@@ -1,7 +1,7 @@
 ---
 layout: presentacion
 title: "zs1n"
-excerpt: "Seguridad ofensiva, AppSec e investigación en seguridad de IA — writeups de Hack The Box, labs, CTF y bug bounty."
+excerpt: "Construyo, rompo y documento lo que aprendo en ciberseguridad — writeups de Hack The Box, labs, CTF y bug bounty."
 sitemap: true
 ---
 
@@ -16,26 +16,29 @@ sitemap: true
 
   <header class="intro__barra">
     <span class="brand brand--intro"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7l5 5-5 5"/><path d="M12 18h8"/></svg></i><span>zs<em>1n</em></span></span>
-    <span class="intro__estado"><b class="pip"></b> <span class="intro__enlace">enlace estable <i>·</i></span> <span data-reloj>--:--Z</span></span>
+    <span class="intro__der">
+      <span class="idioma" role="group" aria-label="Idioma / Language" data-i18n-attr="aria-label:lang_grupo"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+      <span class="intro__estado"><b class="pip"></b> <span class="intro__enlace"><span data-i18n="estado">enlace estable</span> <i>·</i></span> <span data-reloj>--:--Z</span></span>
+    </span>
   </header>
 
   <div class="intro__grilla">
     <div class="intro__texto">
-      <p class="kicker">// 001 <i>·</i> presentación</p>
+      <p class="kicker">// 001 <i>·</i> <span data-i18n="kicker">presentación</span></p>
 
       <div class="term" aria-label="terminal">
-        <div class="term__top"><span>tty0 <i>·</i> zs1n@notes</span><span class="term__ok">comando ejecutado</span></div>
+        <div class="term__top"><span>tty0 <i>·</i> zs1n@notes</span><span class="term__ok" data-i18n="term_ok">comando ejecutado</span></div>
         <div class="term__cuerpo">
           <p><b>$</b> ./usr/bin/whoami</p>
           <p class="term__salida"><span data-escribir="zs1n">zs1n</span><span class="cursor" aria-hidden="true">█</span></p>
         </div>
       </div>
 
-      <h1 id="intro-titulo" class="intro__titulo">Rompo cosas para entender <span>cómo funcionan_</span></h1>
-      <p class="intro__bajada">Seguridad ofensiva, AppSec e investigación en seguridad de IA. Writeups de Hack The Box, laboratorios,
+      <h1 id="intro-titulo" class="intro__titulo" data-i18n-html="titulo">Construyo, rompo y documento lo que aprendo en <span>ciberseguridad_</span></h1>
+      <p class="intro__bajada" data-i18n="bajada">Seguridad ofensiva, AppSec e investigación en seguridad de IA. Writeups de Hack The Box, laboratorios,
         CTF y notas de bug bounty, escritas como notas de campo.</p>
 
-      <nav class="intro__botones" aria-label="Destinos">
+      <nav class="intro__botones" aria-label="Destinos" data-i18n-attr="aria-label:destinos_nav">
         <a class="btn p" href="/blog/" data-intro-entrar>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
           <span>Blog</span><kbd>1</kbd></a>
@@ -51,10 +54,10 @@ sitemap: true
       </nav>
 
       <ol class="boot" aria-hidden="true">
-        <li><b>ok</b> montando notas de campo <i>…</i> {{ site.posts.size }} writeups</li>
-        <li><b>ok</b> etiquetas indexadas <i>…</i> {{ site.tags.size }}</li>
-        <li><b>ok</b> sin escáneres sin permiso <i>·</i> poc o nada</li>
-        <li><b class="w">··</b> esperando operador<span class="cursor">_</span></li>
+        <li><b>ok</b> <span data-i18n="boot1">montando notas de campo</span> <i>…</i> {{ site.posts.size }} writeups</li>
+        <li><b>ok</b> <span data-i18n="boot2">etiquetas indexadas</span> <i>…</i> {{ site.tags.size }}</li>
+        <li><b>ok</b> <span data-i18n="boot3">sin escáneres sin permiso</span> <i>·</i> <span data-i18n="boot3b">poc o nada</span></li>
+        <li><b class="w">··</b> <span data-i18n="boot4">esperando operador</span><span class="cursor">_</span></li>
       </ol>
     </div>
 
@@ -65,7 +68,7 @@ sitemap: true
         <div class="monitor__top" aria-hidden="true"><span>01 / mood</span><span><b class="pip pip--rec"></b> rec</span></div>
         <video class="monitor__video" muted loop playsinline preload="metadata"
                poster="/assets/video/grew-up-unfortunately-poster.webp"
-               aria-label="Animación «Grew Up Unfortunately» de DeeKay: una figura con maletín espera en un cruce peatonal japonés">
+               aria-label="Animación «Grew Up Unfortunately» de DeeKay: una figura con maletín espera en un cruce peatonal japonés" data-i18n-attr="aria-label:video">
           <source src="/assets/video/grew-up-unfortunately-720.mp4" type="video/mp4" media="(min-width: 900px)">
           <source src="/assets/video/grew-up-unfortunately-480.mp4" type="video/mp4">
         </video>
@@ -76,6 +79,6 @@ sitemap: true
   </div>
 
   <footer class="intro__pie">
-    <span><kbd>↵</kbd> entrar al blog</span><span><kbd>1</kbd>–<kbd>4</kbd> destinos</span>
+    <span><kbd>↵</kbd> <span data-i18n="pie_blog">entrar al blog</span></span><span><kbd>1</kbd>–<kbd>4</kbd> <span data-i18n="pie_destinos">destinos</span></span>
   </footer>
 </main>
