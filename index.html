@@ -4,10 +4,102 @@ author_profile: true
 entries_layout: list
 ---
 
-<section class="home-hero">
-  <p class="home-hero__kicker">Writeups, Notes, and Things That Break</p>
-  <h1 class="home-hero__title">Building, breaking, and documenting what I learn in cybersecurity.</h1>
-  <p class="home-hero__lead">
-    Practical labs, CTF writeups, and offensive security notes from the field.
-  </p>
+<!-- ───────────────────────── PRESENTACIÓN (pantalla inicial) ─────────────────────────
+     Se muestra sólo en la portada, una vez por sesión (head/custom.html decide antes de pintar). «Blog» la cierra y deja el blog
+     en la misma URL; los demás botones van a su destino. Sin JavaScript no se muestra. -->
+<section id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titulo" hidden>
+  <div class="intro__fondo" aria-hidden="true"></div>
+  <video class="intro__fondo-video" aria-hidden="true" muted loop playsinline preload="none"
+         poster="/assets/video/grew-up-unfortunately-poster.webp">
+    <source src="/assets/video/grew-up-unfortunately-480.mp4" type="video/mp4">
+  </video>
+
+  <header class="intro__barra">
+    <span class="brand brand--intro"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7l5 5-5 5"/><path d="M12 18h8"/></svg></i><span>zs<em>1n</em></span></span>
+    <span class="intro__estado"><b class="pip"></b> <span class="intro__enlace">enlace estable <i>·</i></span> <span data-reloj>--:--Z</span></span>
+  </header>
+
+  <div class="intro__grilla">
+    <div class="intro__texto">
+      <p class="kicker">// 001 <i>·</i> presentación</p>
+
+      <div class="term" aria-label="terminal">
+        <div class="term__top"><span>tty0 <i>·</i> zs1n@notes</span><span class="term__ok">comando ejecutado</span></div>
+        <div class="term__cuerpo">
+          <p><b>$</b> ./usr/bin/whoami</p>
+          <p class="term__salida"><span data-escribir="zs1n">zs1n</span><span class="cursor" aria-hidden="true">█</span></p>
+        </div>
+      </div>
+
+      <h1 id="intro-titulo" class="intro__titulo">Rompo cosas para entender <span>cómo funcionan_</span></h1>
+      <p class="intro__bajada">Seguridad ofensiva, AppSec e investigación en seguridad de IA. Writeups de Hack The Box, laboratorios,
+        CTF y notas de bug bounty, escritas como notas de campo.</p>
+
+      <nav class="intro__botones" aria-label="Destinos">
+        <a class="btn p" href="https://zs1n.github.io/" data-intro-entrar>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
+          <span>Blog</span><kbd>1</kbd></a>
+        <a class="btn" href="https://github.com/zs1n" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.85 2.26 3.5 1.61.1-.72.39-1.22.7-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          <span>GitHub</span><kbd>2</kbd></a>
+        <a class="btn" href="https://www.linkedin.com/in/superpainzz" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.98V9h2.95v9.45ZM6.45 7.71a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12 10.74H15.5v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.23V9h2.83v1.29h.04c.39-.74 1.36-1.52 2.8-1.52 2.99 0 3.55 1.97 3.55 4.53v5.15Z"/></svg>
+          <span>LinkedIn</span><kbd>3</kbd></a>
+        <a class="btn" href="https://app.hackthebox.com/users/2146459?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm0 3.1 6.4 3.7v6.4L12 18.4l-6.4-3.7V8.3L12 4.6Zm-2.8 4v6.8h2.4v-2.2h2.1v2.2h2.4V8.6h-2.4v2.3h-2.1V8.6H9.2Z"/></svg>
+          <span>Hack The Box</span><kbd>4</kbd></a>
+      </nav>
+
+      <ol class="boot" aria-hidden="true">
+        <li><b>ok</b> montando notas de campo <i>…</i> {{ site.posts.size }} writeups</li>
+        <li><b>ok</b> etiquetas indexadas <i>…</i> {{ site.tags.size }}</li>
+        <li><b>ok</b> sin escáneres sin permiso <i>·</i> poc o nada</li>
+        <li><b class="w">··</b> esperando operador<span class="cursor">_</span></li>
+      </ol>
+    </div>
+
+    <figure class="monitor">
+      <div class="monitor__marco">
+        <span class="esq esq--1" aria-hidden="true"></span><span class="esq esq--2" aria-hidden="true"></span>
+        <span class="esq esq--3" aria-hidden="true"></span><span class="esq esq--4" aria-hidden="true"></span>
+        <div class="monitor__top" aria-hidden="true"><span>01 / motion</span><span><b class="pip pip--rec"></b> rec</span></div>
+        <video class="monitor__video" muted loop playsinline preload="metadata"
+               poster="/assets/video/grew-up-unfortunately-poster.webp"
+               aria-label="Animación «Grew Up Unfortunately»: una figura con maletín espera en un cruce peatonal japonés">
+          <source src="/assets/video/grew-up-unfortunately-720.mp4" type="video/mp4" media="(min-width: 900px)">
+          <source src="/assets/video/grew-up-unfortunately-480.mp4" type="video/mp4">
+        </video>
+        <div class="monitor__scan" aria-hidden="true"></div>
+      </div>
+      <figcaption>Grew Up Unfortunately <i>·</i> animación de
+        <a href="https://x.com/deekaymotion/status/2117639673518621055" target="_blank" rel="noopener noreferrer">DeeKay ↗</a></figcaption>
+    </figure>
+  </div>
+
+  <footer class="intro__pie">
+    <span><kbd>↵</kbd> abrir el blog</span><span><kbd>1</kbd>–<kbd>4</kbd> destinos</span><span><kbd>esc</kbd> saltar</span>
+  </footer>
 </section>
+
+<!-- ───────────────────────── CABECERA DEL BLOG (estilo cabina) ───────────────────────── -->
+{% assign ultimo = site.posts.first %}
+<section class="cabina">
+  <div class="cabina__fila">
+    <h1 class="cabina__titulo">Notas<span aria-hidden="true">_</span></h1>
+    <p class="cabina__estado">{{ site.posts.size }} writeups · seguridad ofensiva · buenos aires</p>
+  </div>
+  <div class="sumbar" aria-label="Resumen">
+    <span class="sb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/></svg> writeups <b>{{ site.posts.size }}</b></span>
+    <a class="sb" href="/categorias/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h12"/></svg> etiquetas <b>{{ site.tags.size }}</b></a>
+    {% if ultimo %}<a class="sb hot" href="{{ ultimo.url | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> último <b>{{ ultimo.title | truncate: 34 }}</b></a>{% endif %}
+    <a class="sb" href="https://app.hackthebox.com/users/2146459?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm0 3.1 6.4 3.7v6.4L12 18.4l-6.4-3.7V8.3L12 4.6Z"/></svg> perfil <b>htb</b></a>
+  </div>
+  <div class="cabina__heroe">
+    <p class="kicker"><span class="tagc">zs1n</span> // bitácora</p>
+    <p class="cabina__lema">Writeups, laboratorios y notas de investigación. <strong>Cada máquina, con su camino completo:</strong>
+      enumeración, el primer pie, y la escalada.</p>
+    <p class="cabina__muere"><b>regla</b> demostrá las guardas, nunca las infieras.</p>
+  </div>
+</section>
+
+<script src="/assets/js/zs1n-intro.js" defer></script>
